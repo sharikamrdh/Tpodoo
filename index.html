@@ -1,0 +1,91 @@
+# Page sommaire (5 liens) — fichiers HTML + CSS séparés
+
+Voici deux fichiers prêts à l'emploi : `index.html` et `styles.css`. Colle chaque bloc dans un fichier séparé (nom exact indiqué) et ouvre `index.html` dans ton navigateur.
+
+---
+
+## index.html
+
+```html
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sommaire — 5 liens</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav">
+      <a class="brand" href="#">Mon Sommaire</a>
+      <ul class="nav-list">
+        <li><a href="#link1">Accueil</a></li>
+        <li><a href="#link2">Présentation</a></li>
+        <li><a href="#link3">Projets</a></li>
+        <li class="dropdown">
+          <button class="dropbtn" aria-expanded="false">Ressources ▾</button>
+          <ul class="dropdown-menu" aria-hidden="true">
+            <li><a href="#res1">Ressource 1</a></li>
+            <li><a href="#res2">Ressource 2</a></li>
+          </ul>
+        </li>
+        <li><a href="#link5">Contact</a></li>
+      </ul>
+      <button class="mobile-toggle" aria-label="Ouvrir le menu">☰</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1>Sommaire</h1>
+    <p>Cliquer sur un lien pour accéder à la section correspondante (liens d'exemple avec ancres).</p>
+
+    <section id="link1"><h2>Accueil</h2><p>Contenu d'exemple pour Accueil.</p></section>
+    <section id="link2"><h2>Présentation</h2><p>Contenu d'exemple pour Présentation.</p></section>
+    <section id="link3"><h2>Projets</h2><p>Contenu d'exemple pour Projets.</p></section>
+    <section id="res1"><h2>Ressource 1</h2><p>Contenu d'exemple pour Ressource 1.</p></section>
+    <section id="res2"><h2>Ressource 2</h2><p>Contenu d'exemple pour Ressource 2.</p></section>
+    <section id="link5"><h2>Contact</h2><p>Contenu d'exemple pour Contact.</p></section>
+  </main>
+
+  <script>
+    // Toggle du menu mobile
+    const toggle = document.querySelector('.mobile-toggle');
+    const navList = document.querySelector('.nav-list');
+    toggle.addEventListener('click', () => {
+      const expanded = navList.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', expanded);
+    });
+
+    // Accessible dropdown
+    const drop = document.querySelector('.dropdown');
+    const btn = drop.querySelector('.dropbtn');
+    const menu = drop.querySelector('.dropdown-menu');
+    btn.addEventListener('click', () => {
+      const opened = menu.classList.toggle('open');
+      btn.setAttribute('aria-expanded', opened);
+      menu.setAttribute('aria-hidden', !opened);
+    });
+
+    // Fermer le dropdown si clic en dehors
+    document.addEventListener('click', (e) => {
+      if (!drop.contains(e.target)) {
+        menu.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+        menu.setAttribute('aria-hidden', 'true');
+      }
+    });
+  </script>
+</body>
+</html>
+```
+
+---
+
+### Utilisation
+
+1. Crée un dossier pour le projet.
+2. Sauvegarde le premier bloc dans `index.html` et le second dans `styles.css` à la racine du dossier.
+3. Ouvre `index.html` dans ton navigateur.
+
+Si tu veux que je te fournisse une variante sans JavaScript (menu pure CSS) ou que j'ajoute des icônes, dis-le moi — je mets à jour le fichier directement.

@@ -1,0 +1,22 @@
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;margin:0;color:#222}
+.site-header{background:#0b5; /* couleur d'exemple */}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:0.75rem 1rem;max-width:1000px;margin:0 auto}
+.brand{font-weight:700;color:#033;text-decoration:none;margin-right:1rem}
+.nav-list{list-style:none;display:flex;gap:0.5rem;margin:0;padding:0;align-items:center}
+.nav-list li{position:relative}
+.nav-list a, .dropbtn{display:inline-block;padding:0.5rem 0.75rem;text-decoration:none;color:#012;}
+.nav-list a:hover, .dropbtn:hover{background:rgba(0,0,0,0.05);border-radius:6px}
+.dropdown .dropdown-menu{position:absolute;top:calc(100% + 6px);left:0;min-width:180px;list-style:none;margin:0;padding:0.25rem;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,0.08);background:white;display:none}
+.dropdown .dropdown-menu.open{display:block}
+.dropdown .dropdown-menu li a{display:block;padding:0.5rem 0.75rem;color:#111}
+.container{max-width:900px;margin:2rem auto;padding:0 1rem}
+section{padding:1rem 0;border-bottom:1px solid #eee}
+.mobile-toggle{display:none;background:none;border:0;font-size:1.25rem}
+
+/* responsive */
+@media (max-width:720px){
+  .nav-list{position:absolute;right:1rem;top:64px;flex-direction:column;background:white;padding:0.75rem;border-radius:8px;display:none;box-shadow:0 8px 20px rgba(0,0,0,0.08)}
+  .nav-list.open{display:flex}
+  .mobile-toggle{display:inline-block}
+}
